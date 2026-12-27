@@ -1,0 +1,26 @@
+# Publishes to npm when a version tag is pushed:
+#   npm version <major|minor|patch> && git push --follow-tags
+# Signs in through npm trusted publishing, so there is no token to store.
+# npm is set up to trust this filename, so renaming the file breaks publishing.
+name: publish
+on:
+  push:
+    tags: [ 'v*' ]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 24
+        registry-url: https://registry.npmjs.org
+        package-manager-cache: false
+    - name: Check the tag matches package.json
+      run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+    - run: npm ci
+    - run: npm test
+    - run: npm publish
