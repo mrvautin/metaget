@@ -26,7 +26,9 @@ const fetch = async(uri, userArgs, callback) => {
     let response;
     try{
         response = await got.get(uri, {
-            options
+            options,
+            // got 11 retries crash the process on Node 24 when a request fails
+            retry: 0
         });
     }catch(ex){
         return respond({}, ex.code, callback);
