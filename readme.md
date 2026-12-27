@@ -12,7 +12,16 @@ A Node.js module to fetch HTML meta tags (including Open Graph) from a remote UR
 npm install metaget --save
 ```
 
+Requires Node.js 18 or later. TypeScript types are included.
+
 ## Usage
+
+Load it with either `require` or `import`:
+``` javascript
+const metaget = require('metaget');
+// or
+import metaget from 'metaget';
+```
 
 Promise:
 ``` javascript
@@ -57,6 +66,16 @@ try{
     console.log('Fail', ex);
 }
 ```
+
+Requests time out after 5 seconds. Change this with `timeout`, in milliseconds (`0` means no limit):
+
+``` javascript
+const metaResponse = await metaget.fetch('https://wordpress.com', { timeout: 10000 });
+```
+
+## Errors
+
+Failed requests reject with (or pass to the callback) an error code string such as `ENOTFOUND` or `ETIMEDOUT`. Pages that respond with an error status, such as a 404, return an empty Object.
 
 ## Contributing
 
